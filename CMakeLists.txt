@@ -114,6 +114,15 @@ if(USE_BUNDLED_TINYXML2)
 endif()
 add_subdirectory(externals/simplecpp)
 add_subdirectory(externals/picojson)
+
+include(FetchContent)
+FetchContent_Declare(
+    reflectcpp
+    GIT_REPOSITORY https://github.com/clockblocker/reflect-cpp.git
+    GIT_TAG upstream-queue-for-build-cmake
+)
+FetchContent_MakeAvailable(reflectcpp)
+
 add_subdirectory(lib)   # CppCheck Library
 add_subdirectory(frontend)
 add_subdirectory(cli)   # Client application
